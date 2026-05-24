@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Memories - Vasu</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body class="memories">
+    <header id="top-bar" class="animate-slide-down">
+      <div class="top-bar-left">
+        <img src="./src/assets/hero.png" alt="Vasu logo" class="brand-icon" />
+        <span class="logo">VASU</span>
+      </div>
+      <nav class="top-nav">
+        <a href="index.html">Home</a>
+      </nav>
+      <div class="top-bar-right">
+        <a href="index.html" class="glass-btn">Back</a>
+        <button id="more-btn" class="glass-btn icon-btn more-btn" aria-expanded="false" aria-controls="more-menu" title="More">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+      </div>
+    </header>
+    <div id="more-menu" class="more-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="memories.html">Memories</a>
+      <a href="index.html#sec-altar">Birthday Magic</a>
+    </div>
+    <script>
+      // Mobile More menu toggle (memories page)
+      (function(){
+        const btn = document.getElementById('more-btn');
+        const menu = document.getElementById('more-menu');
+        if (!btn || !menu) return;
+        btn.addEventListener('click', (e) => {
+          const open = menu.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        });
+        document.addEventListener('click', (e) => {
+          if (!menu.classList.contains('open')) return;
+          if (btn.contains(e.target) || menu.contains(e.target)) return;
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          menu.setAttribute('aria-hidden', 'true');
+        });
+      })();
+    </script>
+    <main style="padding-top: 90px; display:flex; align-items:flex-start; justify-content:center; min-height:100vh;">
+      <section class="glass-card gallery-card memory-gallery-card" style="max-width:980px; width:95%;">
+        <h2 class="section-title">Memory Gallery 🌟</h2>
+        <div class="decor-line"></div>
+        <p class="section-desc" style="margin-bottom: 1rem;">Vasu ki yaadein ab ek glass-wall par, floating photos ke saath.</p>
+
+        <div class="memory-gallery">
+          <div class="memory-card" style="--rotate:6deg; --offset: 0px;">
+            <img src="./src/assets/hero.png" alt="Vasu Hero" onerror="this.src='./src/assets/photo1.jpg'" />
+          </div>
+          <div class="memory-card" style="--rotate:-3deg; --offset: 8px;">
+            <img src="./src/assets/mami_baking.png" alt="Mami Baking" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+          <div class="memory-card" style="--rotate:-6deg; --offset: 12px;">
+            <img src="./src/assets/photo1.jpg" alt="Vasu Memory 1" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+          <div class="memory-card" style="--rotate:5deg; --offset: 0px;">
+            <img src="./src/assets/photo2.jpg" alt="Vasu Memory 2" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+          <div class="memory-card" style="--rotate:-4deg; --offset: 18px;">
+            <img src="./src/assets/photo3.jpg" alt="Vasu Memory 3" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+          <div class="memory-card" style="--rotate:7deg; --offset: 6px;">
+            <img src="./src/assets/photo4.jpg" alt="Vasu Memory 4" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+          <div class="memory-card" style="--rotate:-8deg; --offset: 22px;">
+            <img src="./src/assets/photo5.jpg" alt="Vasu Memory 5" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+          <div class="memory-card" style="--rotate:4deg; --offset: 0px;">
+            <img src="./src/assets/photo6.jpg" alt="Vasu Memory 6" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+          <div class="memory-card" style="--rotate:-5deg; --offset: 14px;">
+            <img src="./src/assets/photo7.jpg" alt="Vasu Memory 7" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+          <div class="memory-card" style="--rotate:6deg; --offset: 8px;">
+            <img src="./src/assets/photo8.jpg" alt="Vasu Memory 8" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+          <div class="memory-card" style="--rotate:-7deg; --offset: 20px;">
+            <img src="./src/assets/photo9.jpg" alt="Vasu Memory 9" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+          <div class="memory-card" style="--rotate:3deg; --offset: 4px;">
+            <img src="./src/assets/photo10.jpg" alt="Vasu Memory 10" onerror="this.src='./src/assets/hero.png'" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    
+  </body>
+</html>

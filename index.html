@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Happy Birthday Vasu</title>
+    <meta name="description" content="Birthday wish website for Vasu with gifts, cake, memories and birthday surprises." />
+    <!-- Google Fonts for Premium Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ES Modules Importmap to resolve Three.js CDN -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+        }
+      }
+    </script>
+    
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- 3D Render Viewport (Fixed in background) -->
+    <div id="canvas-container"></div>
+    
+    <!-- Fixed Navigation Header -->
+    <header id="top-bar" class="animate-slide-down">
+      <div class="top-bar-left">
+        <img src="./src/assets/hero.png" alt="Vasu logo" class="brand-icon" />
+        <span class="logo">VASU</span>
+      </div>
+      <nav class="top-nav">
+        <a href="#sec-wisdom">Gift</a>
+        <a href="memories.html">Memories</a>
+        <a href="#sec-altar" class="nav-pill">Birthday Magic</a>
+      </nav>
+      <div class="top-bar-right">
+        <button id="mute-btn" class="glass-btn icon-btn" title="Toggle Sound">
+          <i class="fa-solid fa-volume-xmark" id="mute-icon"></i>
+        </button>
+        <button id="more-btn" class="glass-btn icon-btn more-btn" aria-expanded="false" aria-controls="more-menu" title="More">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+      </div>
+    </header>
+    <div id="more-menu" class="more-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="memories.html">Memories</a>
+      <a href="index.html#sec-altar">Birthday Magic</a>
+    </div>
+    
+    <!-- Scrollable Narrative Container (500vh scroll height) -->
+    <main id="scroll-wrapper">
+      
+      <!-- Section 1: Gift Reveal -->
+      <section class="scroll-section active" id="sec-wisdom">
+        <div class="glass-card info-card left-align" style="text-align: center;">
+          <h2 class="section-title">Birthday Gift Reveal 🎁</h2>
+          <div class="decor-line"></div>
+          <p class="section-desc">Open the gift to reveal the special birthday surprise prepared for Vasu.</p>
+
+          <div style="position: relative; margin-top: 1.5rem;">
+            <button id="open-gift-btn" class="glow-btn">🎁 OPEN GIFT</button>
+            <div id="gift-opened-text" class="gift-speech-bubble" style="display: none;">
+              <div class="bubble-content">
+                <span class="bubble-emoji">🎉</span>
+                <span class="bubble-msg">"Main hoon tumhara gift! 😋🎉"</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      
+      
+      <!-- Section 6: Altar & Wishes -->
+      <section class="scroll-section" id="sec-altar">
+        <!-- Interactive Card overlaid once scrolled here -->
+        <div class="glass-card greeting-card" id="final-card">
+          <!-- Step 1: Baking (Visible first) -->
+          <div id="cake-baking-step">
+            <div class="chef-badge">👩‍🍳 MAMI'S KITCHEN</div>
+            <div class="mami-baking-img-wrapper">
+              <img src="./src/assets/mami_baking.png" alt="Mami Baking Cake" class="mami-baking-img">
+            </div>
+            <h2 class="happy-bday-text" style="font-size: 1.6rem; color: var(--gold-glow); text-shadow: 0 0 10px rgba(255, 215, 0, 0.15);">Cake Ban Raha Hai...</h2>
+            <p class="magic-instruction" style="margin-top: 0.5rem; margin-bottom: 1.5rem; font-size: 0.85rem; line-height: 1.6;">
+              Mami kitchen mein dher saare pyaar se Vasu ke liye special cake assemble kar rahi hain! ✨🎂
+            </p>
+            <!-- Neumorphic Progress Bar -->
+            <div class="neumorphic-progress-container">
+              <div id="cake-progress-bar" class="neumorphic-progress-fill"></div>
+            </div>
+            <div id="cake-progress-percent" class="progress-percent">0%</div>
+          </div>
+          
+          <!-- Step 2: Greeting & Cut Button (Hidden initially) -->
+          <div id="cake-greet-step" style="display: none;">
+            <div class="ribbon-decor">🎉 🥳 🎈</div>
+            <h2 class="happy-bday-text" style="font-size: 2.2rem;">VASU KHUSH RAHO!</h2>
+            <p class="magic-instruction" style="margin-top: 0.5rem; margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.6;">
+              Mami ka special cake taiyaar hai! ❤️🎂<br>Aaiye, ab touch karke Vasu ka cake kaatein! 👇
+            </p>
+            <button id="blow-btn" class="glow-btn pulse-anim">
+              CHALO CAKE KAAT TE HAIN 🔪🎂
+            </button>
+          </div>
+        </div>
+        
+        <!-- Final typewriter wish screen (starts hidden) -->
+        <div class="glass-card wish-card" id="final-wish-card" style="display: none;">
+          <div class="sparkles-burst">🎉 🌈 🍭 🧸</div>
+          <h1 class="grand-wish-title">Vasu Khush Raho! 🥳</h1>
+          <div class="wish-letter">
+            <div class="decor-line"></div>
+            <p id="typewriter-text"></p>
+            <div class="decor-line"></div>
+          </div>
+
+        </div>
+      </section>
+      
+    </main>
+
+    <script>
+      // Mobile More menu toggle
+      (function(){
+        const btn = document.getElementById('more-btn');
+        const menu = document.getElementById('more-menu');
+        if (!btn || !menu) return;
+        btn.addEventListener('click', (e) => {
+          const open = menu.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        });
+        document.addEventListener('click', (e) => {
+          if (!menu.classList.contains('open')) return;
+          if (btn.contains(e.target) || menu.contains(e.target)) return;
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          menu.setAttribute('aria-hidden', 'true');
+        });
+      })();
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
